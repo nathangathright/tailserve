@@ -3,6 +3,7 @@
 A [Claude Code skill](https://docs.anthropic.com/en/docs/claude-code/skills) that teaches Claude how to preview web projects over Tailscale.
 
 Covers three approaches:
+
 - **Direct tailnet access** — bind to `0.0.0.0`, access via `http://<hostname>:<port>`
 - **`tailscale serve`** — automatic HTTPS, path-based routing for multiple projects
 - **`tailscale funnel`** — public sharing via the internet

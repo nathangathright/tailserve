@@ -10,16 +10,19 @@ description: Guides Claude Code on previewing web projects over Tailscale — di
 There are three ways to access dev servers over Tailscale. Choose based on your needs:
 
 ### 1. Direct Tailnet Access (simplest)
+
 - Server binds to `0.0.0.0`, access via `http://<hostname>:<port>`
 - Best for: single project, quick iteration
 - Limitation: HTTP only, one project per port, must remember ports
 
 ### 2. `tailscale serve` (recommended for multiple projects)
+
 - Server binds to localhost (default), Tailscale proxies it with automatic HTTPS
 - Best for: running multiple projects, clean URLs, HTTPS
 - Access via: `https://<hostname>.<tailnet>.ts.net/path`
 
 ### 3. `tailscale funnel` (public sharing)
+
 - Extends `tailscale serve` to the public internet
 - Best for: sharing with people outside your tailnet
 - Access via: same HTTPS URL, but publicly accessible
@@ -35,16 +38,16 @@ For serve/funnel, the URL is: `https://<hostname>.<tailnet>.ts.net`
 
 ## Quick Reference Table
 
-| Framework | Bind to 0.0.0.0 | Default Port |
-|-----------|-----------------|--------------|
-| Vite | `npm run dev -- --host 0.0.0.0` | 5173 |
-| Next.js | `npm run dev -- -H 0.0.0.0` | 3000 |
-| Wrangler | `npx wrangler dev --ip 0.0.0.0` | 8787 |
-| Astro | `npm run dev -- --host 0.0.0.0` | 4321 |
-| Django | `python manage.py runserver 0.0.0.0:8000` | 8000 |
-| Flask | `app.run(host='0.0.0.0', port=5000)` | 5000 |
-| Express | `app.listen(3000, '0.0.0.0')` | 3000 |
-| Static | `python3 -m http.server 8000 --bind 0.0.0.0` | 8000 |
+| Framework | Bind to 0.0.0.0                              | Default Port |
+| --------- | -------------------------------------------- | ------------ |
+| Vite      | `npm run dev -- --host 0.0.0.0`              | 5173         |
+| Next.js   | `npm run dev -- -H 0.0.0.0`                  | 3000         |
+| Wrangler  | `npx wrangler dev --ip 0.0.0.0`              | 8787         |
+| Astro     | `npm run dev -- --host 0.0.0.0`              | 4321         |
+| Django    | `python manage.py runserver 0.0.0.0:8000`    | 8000         |
+| Flask     | `app.run(host='0.0.0.0', port=5000)`         | 5000         |
+| Express   | `app.listen(3000, '0.0.0.0')`                | 3000         |
+| Static    | `python3 -m http.server 8000 --bind 0.0.0.0` | 8000         |
 
 > **Note**: The `0.0.0.0` bind is only needed for direct tailnet access. When using `tailscale serve`, servers can stay on localhost.
 
@@ -57,6 +60,7 @@ npm run dev -- --host 0.0.0.0
 ```
 
 **Config alternative** (`vite.config.js/ts`):
+
 ```javascript
 export default defineConfig({
   server: {
@@ -77,6 +81,7 @@ npm run dev -- -H 0.0.0.0
 ```
 
 **Config alternative** (`package.json`):
+
 ```json
 "dev": "next dev -H 0.0.0.0"
 ```
@@ -90,6 +95,7 @@ HOST=0.0.0.0 npm start
 ```
 
 **Config alternative** (`.env`):
+
 ```
 HOST=0.0.0.0
 ```
@@ -103,6 +109,7 @@ npx wrangler dev --ip 0.0.0.0
 ```
 
 **Config alternative** (`wrangler.toml`):
+
 ```toml
 [dev]
 ip = "0.0.0.0"
@@ -117,6 +124,7 @@ npm run dev -- --host 0.0.0.0
 ```
 
 **Config alternative** (`astro.config.mjs`):
+
 ```javascript
 export default defineConfig({
   server: { host: '0.0.0.0' },
@@ -203,6 +211,7 @@ tailscale serve --set-path /api http://localhost:8080
 ```
 
 Access them at:
+
 - `https://<hostname>.<tailnet>.ts.net/app`
 - `https://<hostname>.<tailnet>.ts.net/docs`
 - `https://<hostname>.<tailnet>.ts.net/api`
@@ -264,6 +273,7 @@ tailscale serve reset
 **Problem**: Server is binding to localhost instead of 0.0.0.0.
 
 **Check**: Look at server startup logs:
+
 - `http://localhost:3000` or `http://127.0.0.1:3000` -> wrong for direct access
 - `http://0.0.0.0:3000` or shows network interfaces -> correct
 
@@ -274,6 +284,7 @@ tailscale serve reset
 **Problem**: Vite 6+ blocks requests from unrecognized hostnames.
 
 **Fix**: Add the Tailscale hostname to `allowedHosts` in `vite.config.js/ts`:
+
 ```javascript
 server: {
   allowedHosts: ['your-tailscale-hostname'],
@@ -312,6 +323,7 @@ When helping users preview web projects over Tailscale, use this decision tree:
 3. **Need to share externally?** -> `tailscale funnel`: extends serve to the public internet
 
 For any approach:
+
 - **Always** get the Tailscale hostname via `tailscale status --self`
 - **Always** provide the complete preview URL
 - **Vite/Astro** (direct access only): add `allowedHosts` to the Vite config
